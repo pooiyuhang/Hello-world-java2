@@ -7,10 +7,10 @@ pipeline {
             }
         }
         stage('Build') {
-            steps { bat 'gradlew clean build'}
+            steps { powershell 'gradle clean build'}
         }
         stage('Test') {
-            steps { bat 'gradlew test'}
+            steps { powershell 'gradle test'}
         }
         stage('Deploy') {
             steps { powershell 'java -jar build/libs/hello-world-java-V1.0.jar'}           
